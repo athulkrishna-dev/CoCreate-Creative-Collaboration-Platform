@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg:         #0b0b0a;
+  --surface:    #131312;
+  --border:     rgba(255, 255, 255, 0.07);
+  --gold:       #c8a96e;
+  --gold-soft:  rgba(200, 169, 110, 0.15);
+  --white:      #ede8e0;
+  --muted:      rgba(237, 232, 224, 0.4);
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --mono:       'DM Mono', monospace;
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Page shell ─────────────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  overflow-x: hidden;
+}
+
+/* ── Grain overlay ──────────────────────────────────────── */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  mix-blend-mode: overlay;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  padding: 5rem 3rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.headerEye {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.headerTitle {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.0;
+  color: var(--white);
+}
+.headerTitle em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.headerDesc {
+  font-size: 11.5px;
+  line-height: 1.95;
+  color: var(--muted);
+  max-width: 440px;
+  margin-bottom: 1.4rem;
+}
+
+.headerMeta {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── Filter row ─────────────────────────────────────────── */
+.filterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 3rem;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.filter {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.22s;
+}
+.filter:hover {
+  color: var(--white);
+  border-color: var(--border);
+}
+.filterOn {
+  color: var(--gold) !important;
+  border-color: var(--gold) !important;
+  background: var(--gold-soft) !important;
+}
+
+.sortRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.sortLabel {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sortSelect {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ══════════════════════════════════════════════════
+   MASONRY GRID
+   Columns: 4 @ desktop, auto at smaller screens
+   Rows height driven by content (no fixed row height)
+   Cards break symmetry via row-span + varying
+   intrinsic heights from padding-bottom trick
+══════════════════════════════════════════════════ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 10px;       /* tiny base unit — rows stack via span */
+  gap: 16px;
+  padding: 16px;
+}
+
+/* ── Card base ──────────────────────────────────── */
+.card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface);
+  border-radius: 17px;
+}
+
+.card:hover .cardImg {
+  transform: scale(1.055);
+  filter: brightness(0.45) saturate(0.7);
+}
+
+/* ── Card sizes (row-span in 10px units) ────────── */
+/*
+  small  = 22 units = 220px tall
+  medium = 32 units = 320px tall
+  tall   = 46 units = 460px tall
+  wide   = 24 units = 240px tall  (spans 2 cols)
+  square = 28 units = 280px tall
+*/
+
+.card__small  { grid-row: span 22; }
+.card__medium { grid-row: span 32; }
+.card__tall   { grid-row: span 46; }
+.card__wide   { grid-row: span 24; grid-column: span 2; }
+.card__square { grid-row: span 28; }
+
+/* ── Card image ─────────────────────────────────── */
+.cardMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease), filter 0.55s var(--ease);
+  filter: brightness(0.62) saturate(0.75);
+}
+
+/* bottom scrim — always present for footer readability */
+.cardScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.2)  40%,
+    transparent         70%
+  );
+  pointer-events: none;
+}
+
+/* ── Hover overlay with View button ─────────────── */
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.cardOverlayOn {
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+}
+
+.viewBtn {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+
+  background: rgba(11, 11, 10, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: background 0.22s, opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.cardOverlayOn .viewBtn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.viewBtn:hover {
+  background: var(--gold-soft);
+}
+
+/* ── Card footer (always visible) ───────────────── */
+.cardFooter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  gap: 0.6rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.cardText {
+  min-width: 0;
+}
+
+.cardTitle {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.cardCreator {
+  font-size: 9.5px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Like button ─────────────────────────────────── */
+.likeBtn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border-radius: 2px;
+  transition: color 0.22s, background 0.22s;
+}
+.likeBtn:hover {
+  color: var(--white);
+  background: rgba(255,255,255,0.06);
+}
+.likeBtnOn {
+  color: #e05a5a !important;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .header { padding: 3.5rem 2rem 3rem; }
+  .filterRow { padding-left: 2rem; padding-right: 2rem; }
+
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .card__wide { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 1.5rem 2.5rem;
+  }
+  .filterRow { padding: 1rem 1.5rem; }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 8px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .card__small  { grid-row: span 24; }
+  .card__medium { grid-row: span 30; }
+  .card__tall   { grid-row: span 40; }
+  .card__wide   { grid-row: span 22; grid-column: span 2; }
+  .card__square { grid-row: span 26; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  .card__wide   { grid-column: span 1; }
+  .card__tall   { grid-row: span 36; }
+  .card__medium { grid-row: span 28; }
+}

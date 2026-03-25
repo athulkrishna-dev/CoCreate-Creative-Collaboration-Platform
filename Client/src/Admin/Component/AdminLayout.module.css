@@ -1,0 +1,18 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar column */
+.layout > :first-child {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  background: var(--cream);
+}

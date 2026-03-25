@@ -1,0 +1,310 @@
+.gallerySection {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+  padding: 5rem 2rem;
+  position: relative;
+}
+
+.gallerySection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(139, 69, 19, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.mainHeading {
+  font-family: 'Didot', 'Bodoni MT', 'Times New Roman', serif;
+  font-size: 4rem;
+  font-weight: 300;
+  color: #e8dcc4;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+.subHeading {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.2rem;
+  color: rgba(232, 220, 196, 0.6);
+  margin: 0 0 4rem 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exhibitionGrid {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.exhibitionCard {
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(232, 220, 196, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.exhibitionCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(232, 220, 196, 0.2), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.exhibitionCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 220, 196, 0.3);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(139, 69, 19, 0.2);
+}
+
+.exhibitionCard:hover::before {
+  opacity: 1;
+}
+
+.exhibitionCard.featured {
+  background: rgba(30, 25, 20, 0.7);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.cardImage {
+  flex-shrink: 0;
+  width: 280px;
+  height: 200px;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.exhibitionCard:hover .cardImage img {
+  transform: scale(1.08);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: #e8dcc4;
+}
+
+.cardTitle {
+  font-family: 'Didot', 'Bodoni MT', 'Times New Roman', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+  color: #e8dcc4;
+  font-style: italic;
+}
+
+.cardSubtitle {
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: rgba(232, 220, 196, 0.6);
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cardDescription {
+  font-family: 'Georgia', serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(232, 220, 196, 0.85);
+  margin: 0 0 1.5rem 0;
+  flex-grow: 1;
+}
+
+.cardDetails {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(232, 220, 196, 0.1);
+  border-bottom: 1px solid rgba(232, 220, 196, 0.1);
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(232, 220, 196, 0.9);
+}
+
+.icon {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.ticketButton {
+  align-self: flex-start;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, #8b6f47 0%, #6b5635 100%);
+  border: 1px solid rgba(232, 220, 196, 0.3);
+  border-radius: 4px;
+  color: #e8dcc4;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ticketButton:hover {
+  background: linear-gradient(135deg, #9d7f52 0%, #7d6640 100%);
+  border-color: rgba(232, 220, 196, 0.5);
+  box-shadow: 0 4px 12px rgba(139, 111, 71, 0.3);
+  transform: translateY(-2px);
+}
+
+.ticketButton:active {
+  transform: translateY(0);
+}
+
+.showMoreButton {
+  display: block;
+  margin: 0 auto;
+  padding: 1rem 3rem;
+  background: transparent;
+  border: 2px solid rgba(232, 220, 196, 0.3);
+  border-radius: 4px;
+  color: #e8dcc4;
+  font-family: 'Arial', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.showMoreButton:hover {
+  background: rgba(232, 220, 196, 0.05);
+  border-color: rgba(232, 220, 196, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(232, 220, 196, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .mainHeading {
+    font-size: 3rem;
+  }
+
+  .exhibitionCard {
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .cardImage {
+    width: 240px;
+    height: 180px;
+  }
+
+  .cardTitle {
+    font-size: 1.7rem;
+  }
+
+  .cardDetails {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallerySection {
+    padding: 3rem 1.5rem;
+  }
+
+  .mainHeading {
+    font-size: 2.5rem;
+  }
+
+  .exhibitionCard {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .cardImage {
+    width: 100%;
+    height: 220px;
+  }
+
+  .cardTitle {
+    font-size: 1.5rem;
+  }
+
+  .cardDetails {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .ticketButton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainHeading {
+    font-size: 2rem;
+  }
+
+  .cardTitle {
+    font-size: 1.3rem;
+  }
+
+  .cardDescription {
+    font-size: 0.9rem;
+  }
+
+  .showMoreButton {
+    width: 100%;
+    padding: 1rem;
+  }
+}

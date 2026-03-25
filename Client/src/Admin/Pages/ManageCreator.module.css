@@ -1,0 +1,81 @@
+:root {
+  --dark: #452829;
+  --gray: #57595B;
+  --beige: #E8D1C5;
+  --cream: #F3E8DF;
+}
+
+.main {
+  padding: 24px;
+  background: var(--cream);
+}
+
+/* Header */
+.header {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 4px solid var(--dark);
+  background: var(--beige);
+  box-shadow: 6px 6px 0 var(--dark);
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Press Start 2P", cursive;
+  font-size: 18px;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.header p {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  color: var(--gray);
+}
+
+/* Controls */
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Inputs override bootstrap */
+.controls input,
+.controls select {
+  border: 3px solid var(--dark);
+  box-shadow: 3px 3px 0 var(--dark);
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+/* Table wrapper */
+.tableWrapper {
+  background: var(--beige);
+  padding: 16px;
+  border: 4px solid var(--dark);
+  box-shadow: 6px 6px 0 var(--dark);
+}
+
+/* Table */
+table {
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+/* Status */
+.active {
+  color: #1f7a1f;
+  font-weight: 700;
+}
+
+.banned {
+  color: #8b0000;
+  font-weight: 700;
+}

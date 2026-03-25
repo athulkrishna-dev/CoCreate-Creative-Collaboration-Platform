@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment variables (VERY IMPORTANT)
+.env
+.env.*
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+dist/
+build/
+
+# Uploads (user files)
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Optional: lock files (keep if you want reproducible installs)
+# package-lock.json
+# yarn.lock

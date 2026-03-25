@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Barlow:wght@300;400;500&display=swap');
+
+:root {
+  --f-bg:     #080806;
+  --f-orange: #FF6B35;
+  --f-amber:  #FF9F1C;
+  --f-gold:   #FFD166;
+  --f-cream:  #f5efe6;
+  --f-mute:   rgba(245, 239, 230, 0.38);
+  --f-border: rgba(245, 239, 230, 0.08);
+}
+
+/* ── Shell ── */
+.footer {
+  position: relative;
+  background: var(--f-bg);
+  padding: 72px 2rem 0;
+  overflow: hidden;
+  font-family: 'Barlow', sans-serif;
+  color: var(--f-cream);
+}
+
+/* ── Glow ── */
+.glowLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+}
+.orbLeft {
+  width: 500px; height: 340px;
+  background: radial-gradient(circle, rgba(255,107,53,0.26), transparent 70%);
+  bottom: 0; left: -60px;
+}
+.orbRight {
+  width: 400px; height: 280px;
+  background: radial-gradient(circle, rgba(255,159,28,0.16), transparent 70%);
+  bottom: 0; right: -40px;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Brand block ── */
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.logoSvg {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 0 16px rgba(255,107,53,0.3));
+}
+
+.tagline {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--f-mute);
+  max-width: 420px;
+}
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 0; /* overlayZone handles its own spacing */
+}
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--f-border) 20%,
+    rgba(255,107,53,0.18) 50%,
+    var(--f-border) 80%,
+    transparent
+  );
+}
+.dividerDot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--f-amber);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   OVERLAY ZONE
+   COCREATE is the background layer.
+   midRow + bottomBar float on top.
+══════════════════════════════════════ */
+.overlayZone {
+  position: relative;
+  /* Tall enough that COCREATE fills the area, nav sits over the top half */
+  min-height: clamp(220px, 28vw, 340px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 32px;
+}
+
+/* ── COCREATE watermark — stretches the full overlay zone ── */
+.watermark {
+  position: absolute;
+  /* Top-aligned so the letters sit BEHIND the nav rows */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(62px, 10.5vw, 160px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 107, 53, 0.22) 0%,
+    rgba(255, 159, 28, 0.14) 50%,
+    rgba(255, 100, 20, 0.06) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── midRow — sits above watermark ── */
+.midRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+/* ── Nav ── */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--f-mute);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  padding: 7px 0;
+  transition: color 0.25s, gap 0.25s;
+}
+.navArrow {
+  font-size: 12px;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s, transform 0.25s;
+  color: var(--f-amber);
+  flex-shrink: 0;
+}
+.navLink:hover { color: var(--f-cream); gap: 14px; }
+.navLink:hover .navArrow { opacity: 1; transform: translateX(0); }
+
+/* ── Socials ── */
+.socialsCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.socialsLabel {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--f-amber);
+  opacity: 0.6;
+}
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+.socialIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--f-mute);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 5px 0;
+  transition: color 0.25s, transform 0.25s;
+}
+.socialIcon i { font-size: 16px; }
+.socialLabel { font-size: 12px; letter-spacing: 0.5px; }
+.socialIcon:hover { color: var(--f-cream); transform: translateX(-3px); }
+
+/* ── Bottom bar ── */
+.bottomBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--f-border);
+  padding: 18px 0 clamp(80px, 10vw, 120px);
+  font-size: 12px;
+  color: var(--f-mute);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.legalLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legalLinks a {
+  color: var(--f-mute);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.legalLinks a:hover { color: var(--f-cream); }
+.legalLinks span { opacity: 0.3; font-size: 14px; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .footer { padding: 52px 1.25rem 0; }
+  .midRow { flex-direction: column; align-items: center; text-align: center; gap: 32px; }
+  .nav { align-items: center; }
+  .socialsCol { align-items: center; }
+  .socials { align-items: center; }
+  .socialIcon:hover { transform: translateY(-2px); }
+  .bottomBar { flex-direction: column; align-items: center; text-align: center; }
+}

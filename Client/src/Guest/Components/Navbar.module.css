@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════
+   Navbar.module.css — CoCreate dark theme
+   2 links left · logo centre · 2 links right
+   ═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Barlow:wght@500;600&display=swap');
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 68px;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+}
+
+/* ── Left & Right link groups ── */
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.left { justify-content: flex-start; }
+.right { justify-content: flex-end; }
+
+.left a,
+.right a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  position: relative;
+  white-space: nowrap;
+}
+
+.left a::after,
+.right a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: #FF9F1C;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.left a:hover,
+.right a:hover {
+  color: #fff;
+}
+
+.left a:hover::after,
+.right a:hover::after {
+  width: 100%;
+}
+
+/* ── Center logo lockup ── */
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  justify-self: center;
+  cursor: pointer;
+}
+
+.logoSvg {
+  width: 46px;
+  height: 46px;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+  filter: drop-shadow(0 0 5px rgba(255, 159, 28, 0.2));
+}
+
+.logoLink:hover .logoSvg {
+  transform: scale(1.08) rotate(3deg);
+  filter: drop-shadow(0 0 14px rgba(255, 159, 28, 0.55));
+}
+
+/* ── Wordmark ── */
+.wordmark {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.wordmarkCo     { color: #FF9F1C; }
+.wordmarkCreate { color: #ffffff; }
+
+/* ── Mobile toggle ── */
+.menuBtn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1;
+}
+
+/* ── Mobile menu ── */
+.mobileMenu {
+  position: absolute;
+  top: 68px;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.97);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobileMenu a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.mobileMenu a:hover {
+  color: #FF9F1C;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .left,
+  .right {
+    display: none;
+  }
+
+  .logoLink {
+    justify-self: start;
+  }
+
+  .menuBtn {
+    display: block;
+  }
+}

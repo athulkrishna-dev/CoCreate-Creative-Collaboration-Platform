@@ -1,0 +1,37 @@
+/* ================= HERO ================= */
+
+.heroSection {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  padding-top: 120px;
+  padding-bottom: 80px;
+}
+
+.heroLogo {
+  max-width: 340px;
+  width: 100%;
+  display: block;
+  margin: 0 auto 1.5rem;
+  object-fit: contain;
+}
+
+.heroText {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+/* Mobile tweak */
+@media (max-width: 768px) {
+  .heroLogo {
+    max-width: 260px;
+  }
+}
+
+/* ================= VISION ================= */
+
+.visionSection {
+  background-color: #f7f5f0;
+  padding: 5rem 0;
+}

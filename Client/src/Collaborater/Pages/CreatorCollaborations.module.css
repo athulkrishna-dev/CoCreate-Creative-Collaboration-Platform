@@ -1,0 +1,351 @@
+/* ================= CreatorCollaborations.module.css ================= */
+
+.page {
+  background: #0f1a16;
+  min-height: 100vh;
+  padding: 32px 24px 80px;
+  font-family: "Inter", sans-serif;
+}
+
+/* HERO */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  background: #e7dccb;
+  border: 2px solid #3e4a42;
+  border-radius: 24px;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.heroTitle {
+  font-family:"Eagle Lake", serif;
+  font-weight: 800;
+  font-size: 44px;
+  letter-spacing: 1px;
+  color: #8a1f1f;
+}
+
+.heroSubtitle {
+  font-family: "Playfair Display", serif;
+  color: #3e4a42;
+  font-size: 19px;
+  opacity: 0.8;
+  margin-top: -7px;
+}
+
+.heroRight {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search {
+  border: 2px solid #3e4a42;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+}
+
+.filter {
+  border: 2px solid #3e4a42;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto 56px;
+}
+
+.sectionTitle {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  margin-bottom: 24px;
+  color: #e8e1d6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.cardOlive,
+.cardBeige {
+  font-family: "Oswald", sans-serif;
+  border: 2px solid #3e4a42;
+  border-radius: 20px;
+  padding: 24px;
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.cardOlive {
+  background: #6f765b;
+  color: #111;
+}
+
+.cardBeige {
+  color: #2f3832;
+  background: #e7dccb;
+}
+
+.cardOlive:hover,
+.cardBeige:hover {
+  transform: translateY(-4px);
+  border-color: #2f3832;
+}
+
+.tag {
+  display: inline-block;
+  border: 1.5px solid #2f3832;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.cardTitle {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.creator {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.btnOutline {
+  background: transparent;
+  border: 2px solid #2f3832;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btnOutline:hover {
+  background: #2f3832;
+  color: #fff;
+}
+
+.btnAccept {
+  background: #2f3832;
+  color: #fff;
+  border: 2px solid #2f3832;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btnReject {
+  background: transparent;
+  border: 2px solid #8a3b2e;
+  color: #8a3b2e;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btnReject:hover {
+  background: #8a3b2e;
+  color: #fff;
+}
+/* ===== MODAL ===== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal {
+  background: #e7dccb;
+  border: 2px solid #3e4a42;
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 420px;
+  width: 90%;
+  color: #2f3832;
+}
+
+.modalClose {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  float: right;
+}
+
+.modalTitle {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 12px;
+
+}
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.modalInput {
+  border: 2px solid #3e4a42;
+  border-radius: 10px;
+  padding: 10px;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+}
+
+
+
+.projectTitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #e7dccb;
+  margin-bottom: 8px;
+}
+
+.projectCategory {
+  color: rgba(231, 220, 203, 0.6);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.section {
+  max-width: 1300px;
+  margin: 80px auto;
+  padding: 0 48px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sectionTitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 600;
+  color: #e7dccb;
+  letter-spacing: -0.01em;
+}
+
+
+
+.projectCard {
+  background: rgba(231, 220, 203, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(231, 220, 203, 0.12);
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.projectCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6f765b, #8b4545);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.projectCard:hover {
+  background: rgba(231, 220, 203, 0.08);
+  border-color: rgba(231, 220, 203, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.projectCard:hover::before {
+  opacity: 1;
+}
+
+.projectStatus {
+  display: inline-block;
+  background: rgba(139, 69, 69, 0.2);
+  border: 1px solid rgba(139, 69, 69, 0.3);
+  color: #d89090;
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.projectTitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #e7dccb;
+  margin-bottom: 8px;
+}
+
+.projectCategory {
+  color: rgba(231, 220, 203, 0.6);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.exploreBtn {
+  background: transparent;
+  border: 1.5px solid rgba(231, 220, 203, 0.2);
+  color: #e7dccb;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.exploreBtn:hover {
+  background: rgba(231, 220, 203, 0.1);
+  border-color: rgba(231, 220, 203, 0.3);
+}

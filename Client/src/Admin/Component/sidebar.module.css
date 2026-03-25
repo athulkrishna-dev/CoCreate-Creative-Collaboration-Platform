@@ -1,0 +1,116 @@
+:root {
+  --dark: #452829;
+  --gray: #57595B;
+  --beige: #E8D1C5;
+  --cream: #F3E8DF;
+}
+
+/* Sidebar */
+.sidebar {
+  
+  height: 100vh;
+  width: 80px;
+  background: var(--cream);
+  border-right: 4px solid var(--dark);
+  padding: 16px 10px;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar:hover {
+  width: 220px;
+}
+
+/* Logo */
+.top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logoText {
+  font-family: "Press Start 2P", cursive;
+  font-size: 7px;
+  color: var(--dark);
+  padding: 8px 6px;
+  border: 3px solid var(--dark);
+  background: var(--beige);
+  box-shadow: 4px 4px 0 var(--dark);
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.sidebar:hover .logoText {
+  font-size: 16px;
+}
+
+/* Nav layout */
+.items,
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Links */
+.items a,
+.bottom a,
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px;
+  border: 3px solid var(--dark);
+  background: var(--beige);
+  box-shadow: 4px 4px 0 var(--dark);
+  color: var(--dark);
+  text-decoration: none;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+/* Icons ALWAYS visible */
+.items svg,
+.bottom svg {
+  min-width: 20px;
+  opacity: 1;
+  visibility: visible;
+  flex-shrink: 0;
+}
+
+/* Text hidden when collapsed */
+.items span,
+.bottom span {
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar:hover span {
+  opacity: 1;
+}
+
+/* Hover */
+.items a:hover,
+.bottom a:hover,
+.logout:hover {
+  background: var(--cream);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--dark);
+}
+
+/* Active */
+.items a.active {
+  background: var(--dark);
+  color: var(--cream);
+}
+
+/* Logout */
+.logout {
+  border: 3px solid var(--dark);
+  cursor: pointer;
+  text-align: left;
+}

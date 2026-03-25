@@ -1,0 +1,65 @@
+:root {
+  --dark: #452829;
+  --gray: #57595B;
+  --beige: #E8D1C5;
+  --cream: #F3E8DF;
+}
+
+
+.homeWrap {
+  padding: 24px;
+  background: var(--cream);
+  font-family: "VT323", monospace;
+}
+
+/* Hero */
+.heroBox {
+  padding: 24px;
+  border: 4px solid var(--dark);
+  background: var(--beige);
+  box-shadow: 6px 6px 0 var(--dark);
+  margin-bottom: 24px;
+}
+
+.heroBox h1 {
+  font-family: "Press Start 2P", cursive;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.heroBox p {
+  font-size: 20px;
+  color: var(--gray);
+}
+
+/* Quick actions */
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.quickCard {
+  background: var(--beige);
+  border: 4px solid var(--dark);
+  box-shadow: 4px 4px 0 var(--dark);
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.quickCard h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.quickCard p {
+  font-size: 18px;
+  color: var(--gray);
+}
+
+.quickCard:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--dark);
+}
