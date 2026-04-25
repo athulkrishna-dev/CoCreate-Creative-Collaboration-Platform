@@ -708,6 +708,13 @@
   transition: border 0.25s;
   box-sizing: border-box;
   resize: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+.modalInput option {
+  background: #111410;
+  color: var(--cream);
 }
 
 .modalInput::placeholder,

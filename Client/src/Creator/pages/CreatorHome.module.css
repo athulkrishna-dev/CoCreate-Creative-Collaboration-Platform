@@ -507,6 +507,11 @@
   resize: vertical;
   min-height: 100px;
 }
+.aiBtn{
+  border-radius: 17px;
+  font-family:'Times New Roman', Times, serif;
+  background-color: #d4cdbf;
+}
 
 .modalRow {
   display: flex;

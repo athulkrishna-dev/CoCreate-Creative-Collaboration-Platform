@@ -385,7 +385,8 @@ function CollaboratorHome() {
                 onChange={(e) => setReqCategory(e.target.value)}
                 required
               >
-                <option value="">Select Category</option>
+                <option className={styles.modalselect}
+                value="">Select Category</option>
                 {categories.map((c, idx) => (
                   <option key={c._id || idx} value={c.type_name}>{c.type_name}</option>
                 ))}

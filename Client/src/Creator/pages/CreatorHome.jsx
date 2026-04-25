@@ -345,7 +345,7 @@ function CreatorHome() {
   className={styles.aiBtn}
 >
 
-{aiLoading ? "Generating..." : "✨ Generate AI Description"}
+{aiLoading ? "Generating..." : "Improve using AI"}
 
 </button>
 
